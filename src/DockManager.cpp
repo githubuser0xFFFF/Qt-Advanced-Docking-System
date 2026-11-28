@@ -604,6 +604,13 @@ CDockManager::CDockManager(QWidget *parent) :
 //============================================================================
 CDockManager::~CDockManager()
 {
+    // The manager is itself a dock container. Unbind it before the base class
+    // destructor runs: otherwise that destructor resolves its own
+    // QPointer<CDockManager> after the derived vptr is gone, an undefined
+    // downcast that -fsanitize=vptr reports as "downcast ... does not point to
+    // an object of type 'CDockManager'".
+    removeFromDockManager();
+
     // fix memory leaks, see https://github.com/githubuser0xFFFF/Qt-Advanced-Docking-System/issues/307
 	std::vector<QPointer<ads::CDockAreaWidget>> areas;
 	for (int i = 0; i != dockAreaCount(); ++i)
