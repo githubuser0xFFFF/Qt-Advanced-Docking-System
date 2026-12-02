@@ -881,7 +881,7 @@ QMenu* CDockAreaTitleBar::buildContextMenu(QMenu *Menu)
 	QAction* Action;
     if (Menu == nullptr)
     {
-        Menu = new QMenu(this);
+        Menu = new QMenu(this->window());
     }
     
     if (!isTopLevelArea)
