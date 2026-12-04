@@ -150,7 +150,7 @@ struct DockWidgetTabPrivate
 		bool DockWidgetClosable = DockWidget->features().testFlag(CDockWidget::DockWidgetClosable);
 		bool ActiveTabHasCloseButton = testConfigFlag(CDockManager::ActiveTabHasCloseButton);
 		bool AllTabsHaveCloseButton = testConfigFlag(CDockManager::AllTabsHaveCloseButton);
-		bool TabHasCloseButton = (ActiveTabHasCloseButton && active) | AllTabsHaveCloseButton;
+		bool TabHasCloseButton = (ActiveTabHasCloseButton && active) || AllTabsHaveCloseButton;
 		CloseButton->setVisible(DockWidgetClosable && TabHasCloseButton);
 	}
 
