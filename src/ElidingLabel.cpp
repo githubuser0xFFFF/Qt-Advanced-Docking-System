@@ -163,7 +163,9 @@ void CElidingLabel::resizeEvent(QResizeEvent *event)
 //============================================================================
 QSize CElidingLabel::minimumSizeHint() const
 {
-#if (QT_VERSION >= QT_VERSION_CHECK(5, 15, 0))
+#if QT_VERSION >= QT_VERSION_CHECK(6, 6, 0)
+    bool HasPixmap = !pixmap().isNull();
+#elif (QT_VERSION >= QT_VERSION_CHECK(5, 15, 0))
     bool HasPixmap = !pixmap(Qt::ReturnByValue).isNull();
 #else
     bool HasPixmap = (pixmap() != nullptr);
@@ -185,7 +187,9 @@ QSize CElidingLabel::minimumSizeHint() const
 //============================================================================
 QSize CElidingLabel::sizeHint() const
 {
-#if (QT_VERSION >= QT_VERSION_CHECK(5, 15, 0))
+#if QT_VERSION >= QT_VERSION_CHECK(6, 6, 0)
+    bool HasPixmap = !pixmap().isNull();	
+#elif (QT_VERSION >= QT_VERSION_CHECK(5, 15, 0))
     bool HasPixmap = !pixmap(Qt::ReturnByValue).isNull();
 #else
     bool HasPixmap = (pixmap() != nullptr);
