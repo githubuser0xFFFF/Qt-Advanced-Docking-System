@@ -180,7 +180,7 @@ ads--CFloatingWidgetTitleBar {
  *****************************************************************************/
 ads--CAutoHideTab {
         qproperty-iconSize: 16px 16px;/* this is optional in case you would like to change icon size*/
-        background: none;
+        background: palette(window);
         border: none;
         padding-left: 2px;
         padding-right: 0px;
