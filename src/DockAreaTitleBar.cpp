@@ -381,6 +381,11 @@ void DockAreaTitleBarPrivate::waylandPreviewMove(QMouseEvent* ev)
 
 	// Boundary cross: the preview was torn down, convert the gesture into a
 	// native compositor platform drag of a freshly created floating widget.
+
+	// Redocking may destroy the title bar during QDrag::exec().
+	// Prevent further mouse event propagation in that case.
+	ev->accept();
+
 	FloatingWidget = nullptr;
 	DragState = DraggingInactive;
 
@@ -783,6 +788,10 @@ void CDockAreaTitleBar::mouseMoveEvent(QMouseEvent* ev)
 			auto FloatingContainer = d->DockArea->dockContainer()->floatingWidget();
 			if (FloatingContainer)
 			{
+				// Redocking may destroy the title bar during QDrag::exec().
+				// Prevent further mouse event propagation in that case.
+				ev->accept();
+
 				d->DragState = DraggingInactive;
 				CFloatingDockContainer::startPlatformDrag(FloatingContainer,
 					mapToGlobal(d->DragStartMousePos), this);
