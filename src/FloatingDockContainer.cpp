@@ -1405,6 +1405,9 @@ Qt::DropAction CFloatingDockContainer::startPlatformDrag(
 	// leave event instead of a drop event report Qt::IgnoreAction even though
 	// the drag ended over a drop area). Track the docking outcome explicitly
 	// instead and translate it into the documented return value below.
+	// QDrag may be destroyed during exec() if redocking destroys
+	// its parent (DragSource). Qt manages the drag object's lifetime.
+	// Do not access Drag after exec() returns.
 	Drag->exec();
 
 	// Some compositors (e.g. Mutter) do not deliver a drop event to the
@@ -1428,7 +1431,6 @@ Qt::DropAction CFloatingDockContainer::startPlatformDrag(
 	s_PlatformDragDropCandidate = PlatformDragDropCandidate();
 	DockManager->containerOverlay()->hideOverlay();
 	DockManager->dockAreaOverlay()->hideOverlay();
-	Drag->deleteLater();
 
 	if (GuardedFloatingWidget)
 	{
