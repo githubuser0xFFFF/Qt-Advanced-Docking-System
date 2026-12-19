@@ -1664,9 +1664,25 @@ bool CFloatingDockContainer::isMaximized() const
 //============================================================================
 void CFloatingDockContainer::show()
 {
-	// Prevent this window from showing in the taskbar and pager (alt+tab)
-	internal::xcb_add_prop(true, winId(), "_NET_WM_STATE", "_NET_WM_STATE_SKIP_TASKBAR");
-	internal::xcb_add_prop(true, winId(), "_NET_WM_STATE", "_NET_WM_STATE_SKIP_PAGER");
+
+	if (QGuiApplication::platformName() == QLatin1String("xcb"))
+	{
+		// Create the floating window explicitly. QWidget::create()
+		// obtains the platform window ID through QWindow::winId() without
+		// explicitly setting Qt::WA_NativeWindow on the floating widget.
+		// Retrieve the resulting ID using internalWinId().
+		if (!internalWinId())
+		{
+			create(); // mutates state
+		}
+
+		const WId id = internalWinId(); // no state mutated.
+
+		// Prevent this window from showing in the taskbar and pager (alt+tab)
+		internal::xcb_add_prop(true, id, "_NET_WM_STATE", "_NET_WM_STATE_SKIP_TASKBAR");
+		internal::xcb_add_prop(true, id, "_NET_WM_STATE", "_NET_WM_STATE_SKIP_PAGER");
+	}
+
 	Super::show();
 }
 
